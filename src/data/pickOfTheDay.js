@@ -22,6 +22,7 @@ export const pickOfTheDay = {
   picks: {
     Dennis: [
       { league: "NCAAF", game: "Navy @ Army", selection: "Navy -2.5", odds: "-118" },
+      { league: "NHL", game: "New Jersey @ Boston", selection: "OVER 6", odds: "-105" },
     ],
     Shaun: [],
     Aaron: [],
