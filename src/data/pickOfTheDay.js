@@ -18,10 +18,10 @@
 // host's record entirely until they have a graded pick in it.
 
 export const pickOfTheDay = {
-  date: "2026-11-23",
+  date: "2026-12-12",
   picks: {
     Dennis: [
-      { league: "NFL", game: "Cincinnati @ Washington", selection: "Bengals -6", odds: "-113", note: "Cincinnati is 20-2 SU and 19-3 ATS run as a road favorite of -3 to -7 points since 2015", result: "loss" },
+      { league: "NCAAF", game: "Navy @ Army", selection: "Navy -2.5", odds: "-118" },
     ],
     Shaun: [],
     Aaron: [],
@@ -38,6 +38,16 @@ export const pickOfTheDay = {
 // `picks` as a new entry here (not `records`, since records are
 // cumulative and don't belong to a single day). Newest day first.
 export const pickHistory = [
+  {
+    date: "2026-11-23",
+    picks: {
+      Dennis: [
+        { league: "NFL", game: "Cincinnati @ Washington", selection: "Bengals -6", odds: "-113", note: "Cincinnati is 20-2 SU and 19-3 ATS run as a road favorite of -3 to -7 points since 2015", result: "loss" },
+      ],
+      Shaun: [],
+      Aaron: [],
+    },
+  },
   {
     date: "2026-11-21",
     picks: {
