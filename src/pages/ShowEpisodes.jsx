@@ -21,7 +21,7 @@ function EpisodeCardSkeleton() {
 export default function ShowEpisodes() {
   const { slug } = useParams();
   const show = getShowBySlug(slug);
-  const { episodes, error, loading } = useShowEpisodes(show?.feedUrl, Infinity);
+  const { episodes, error, loading } = useShowEpisodes(show?.feedUrl, Infinity, show?.slug);
   usePageMeta(
     show ? `All Episodes of ${show.name}` : "Page Not Found",
     show ? `Every episode of ${show.name}, newest first.` : null,

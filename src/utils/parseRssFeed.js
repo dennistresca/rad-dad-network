@@ -38,14 +38,30 @@ function toCentralDate(parsed) {
   return CENTRAL_DATE.format(parsed);
 }
 
-export function parseFeedEpisodes(xmlText, maxCount = 4) {
+// Shows sometimes cross-post an episode into another show's feed (e.g. a
+// Check-Six Radio episode published as a bonus in the Dancing With the Odds
+// feed). The site should list each show's own episodes only, so an item is
+// treated as a cross-post when either:
+//   - its <link> points at a different show's page on raddadnetwork.com, or
+//   - its audio is a copied file (Captivate serves those from
+//     podcasts.captivate.fm/media/), not one of this show's own episodes
+//     (episodes.captivate.fm/episode/).
+function isCrossPost(item, showSlug) {
+  const link = item.querySelector("link")?.textContent?.trim() || "";
+  const linkedShow = link.match(/raddadnetwork\.com\/shows\/([^/?#]+)/i)?.[1];
+  if (showSlug && linkedShow && linkedShow !== showSlug) return true;
+  const audioUrl = item.querySelector("enclosure")?.getAttribute("url") || "";
+  return /^https?:\/\/podcasts\.captivate\.fm\/media\//i.test(audioUrl);
+}
+
+export function parseFeedEpisodes(xmlText, maxCount = 4, showSlug = null) {
   const doc = new DOMParser().parseFromString(xmlText, "application/xml");
 
   if (doc.querySelector("parsererror")) {
     throw new Error("Failed to parse RSS feed XML");
   }
 
-  const items = Array.from(doc.querySelectorAll("item"));
+  const items = Array.from(doc.querySelectorAll("item")).filter((item) => !isCrossPost(item, showSlug));
 
   return items
     .map((item) => {
@@ -68,11 +84,11 @@ export function parseFeedEpisodes(xmlText, maxCount = 4) {
     .slice(0, maxCount);
 }
 
-export async function fetchFeedEpisodes(feedUrl, maxCount = 4) {
+export async function fetchFeedEpisodes(feedUrl, maxCount = 4, showSlug = null) {
   const response = await fetch(feedUrl);
   if (!response.ok) {
     throw new Error(`HTTP ${response.status}`);
   }
   const xml = await response.text();
-  return parseFeedEpisodes(xml, maxCount);
+  return parseFeedEpisodes(xml, maxCount, showSlug);
 }

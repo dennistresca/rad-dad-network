@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import { fetchFeedEpisodes } from "../utils/parseRssFeed";
 
 // Fetches one show's latest episodes directly from its RSS feed at render
-// time. `episodes` stays null while loading; becomes [] (with `error` set)
+// time, leaving out episodes cross-posted from another show (pass the
+// show's slug). `episodes` stays null while loading; becomes [] (with `error` set)
 // if the feed request fails, so callers can show a friendly fallback
 // instead of stale or fabricated data.
-export function useShowEpisodes(feedUrl, maxCount = 4) {
+export function useShowEpisodes(feedUrl, maxCount = 4, showSlug = null) {
   const [episodes, setEpisodes] = useState(null);
   const [error, setError] = useState(null);
 
@@ -14,7 +15,7 @@ export function useShowEpisodes(feedUrl, maxCount = 4) {
     setEpisodes(null);
     setError(null);
 
-    fetchFeedEpisodes(feedUrl, maxCount)
+    fetchFeedEpisodes(feedUrl, maxCount, showSlug)
       .then((result) => {
         if (cancelled) return;
         setEpisodes(result);
@@ -28,7 +29,7 @@ export function useShowEpisodes(feedUrl, maxCount = 4) {
     return () => {
       cancelled = true;
     };
-  }, [feedUrl, maxCount]);
+  }, [feedUrl, maxCount, showSlug]);
 
   return { episodes, error, loading: episodes === null && !error };
 }
@@ -46,7 +47,7 @@ export function useLatestNetworkEpisode(shows) {
 
     Promise.all(
       shows.map((show) =>
-        fetchFeedEpisodes(show.feedUrl, 1)
+        fetchFeedEpisodes(show.feedUrl, 1, show.slug)
           .then((episodes) => (episodes[0] ? { ...episodes[0], show } : null))
           .catch(() => null)
       )

@@ -23,7 +23,7 @@ function EpisodeCardSkeleton() {
 export default function ShowPage() {
   const { slug } = useParams();
   const show = getShowBySlug(slug);
-  const { episodes, error, loading } = useShowEpisodes(show?.feedUrl);
+  const { episodes, error, loading } = useShowEpisodes(show?.feedUrl, 4, show?.slug);
   usePageMeta(show ? show.name : "Page Not Found", show?.description, { noindex: !show });
   useStructuredData(
     "podcast-series-jsonld",
