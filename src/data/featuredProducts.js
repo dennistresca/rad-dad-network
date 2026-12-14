@@ -5,42 +5,43 @@
 
 export const featuredProducts = [
   {
-    name: "Stateside Speed Tee",
-    price: "$27.08",
+    name: "Dancing With the Odds Tee: \"Go Big\"",
+    price: "$26.00",
     image:
-      "https://images-api.printify.com/mockup/6887cdc0f1dbef0af1029364/38181/97992/stateside-speed-unisex-softstyle-t-shirt-casual-everyday-tee-gift-for-f1-fans.jpg",
-    url: "https://rad-dad-network.printify.me/product/21994465",
+      "https://images-api.printify.com/mockup/6a933f985482b8f12f054629/18447/92547/dancing-with-the-odds-unisex-tee-go-big.jpg",
+    url: "https://rad-dad-network.printify.me/product/31437741",
   },
   {
-    name: "DWTO Trucker Cap",
-    price: "$19.25",
-    image: "https://images-api.printify.com/mockup/675c90f8321a7ce1d503b979/84650/102749/dwto-trucker-cap.jpg",
-    url: "https://rad-dad-network.printify.me/product/16268956",
+    name: "Dancing With the Odds Tee: \"We're Trying\"",
+    price: "$26.00",
+    image:
+      "https://images-api.printify.com/mockup/6712707c5f6d15427304428d/18447/92547/dancing-with-the-odds-unisex-tee-were-trying.jpg",
+    url: "https://rad-dad-network.printify.me/product/14462279",
   },
   {
-    name: "Whimsical Star Trucker Cap",
-    price: "$19.97",
-    image:
-      "https://images-api.printify.com/mockup/6887e5c31d0c72a0710c1b47/84650/110578/whimsical-star-trucker-cap-fun-casual-style-for-outdoor-adventures-perfect-gift-for-star-lovers-festivals-birthdays-summer.jpg",
-    url: "https://rad-dad-network.printify.me/product/21997686",
+    name: "DWTO Coffee Mug, 11oz",
+    price: "$14.00",
+    image: "https://images-api.printify.com/mockup/6714316232c21d9b100dfa82/33719/10393/dwto-coffee-mug-11oz.jpg",
+    url: "https://rad-dad-network.printify.me/product/14505826",
   },
   {
     name: "Pint Glass, 16oz",
-    price: "$18.27",
+    price: "$18.00",
     image: "https://images-api.printify.com/mockup/6716c72e066fdaefe90c3e5e/72174/40269/pint-glass-16oz.jpg",
     url: "https://rad-dad-network.printify.me/product/14568263",
   },
   {
+    name: "Dancing With the Odds Can Cooler",
+    price: "$12.00",
+    image:
+      "https://images-api.printify.com/mockup/671410bd44c7a4f3450300fd/78461/38486/can-cooler-dancing-with-the-odds-podcast-supporter-beverage-holder.jpg",
+    url: "https://rad-dad-network.printify.me/product/14502316",
+  },
+  {
     name: "Square Stickers",
-    price: "$1.96",
+    price: "$4.00",
     image:
       "https://images-api.printify.com/mockup/6716c5f55df12e70ef0fbcd0/45740/2187/square-stickers-rad-dad-network.jpg",
     url: "https://rad-dad-network.printify.me/product/14567993",
-  },
-  {
-    name: "Die-Cut Stickers",
-    price: "$4.96",
-    image: "https://images-api.printify.com/mockup/6716c5132596075db20b45c5/72006/13462/die-cut-stickers.jpg",
-    url: "https://rad-dad-network.printify.me/product/14567897",
   },
 ];

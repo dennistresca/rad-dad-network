@@ -83,7 +83,7 @@ export const shows = [
     feedUrl: "https://feeds.captivate.fm/stateside-speed/",
     platforms: {
       apple: "https://podcasts.apple.com/us/podcast/stateside-speed/id1733500660",
-      spotify: "https://open.spotify.com/show/0NTafHbcBXexka0eibCL9u",
+      spotify: "https://open.spotify.com/show/1hANj6RXqBgce0Cs80keHU",
       youtube: "https://www.youtube.com/@StatesideSpeedPodcast",
     },
     social: {
@@ -113,8 +113,8 @@ export const shows = [
     logo: "/logo-check-six-radio.jpg",
     feedUrl: "https://feeds.captivate.fm/check-six-radio/",
     platforms: {
-      apple: "https://podcasts.apple.com/us/podcast/check-six-radio/id1884719923",
-      spotify: "https://open.spotify.com/show/7geitK9NBdanPrkQZoLx4Q",
+      apple: "https://podcasts.apple.com/us/podcast/check-six-radio/id6813214471",
+      spotify: "https://open.spotify.com/show/0pTOH6APUwBX0PvKyWLr9E",
       youtube: "https://www.youtube.com/@Check-SixRadio",
     },
     social: {

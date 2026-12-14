@@ -28,7 +28,7 @@ export const pickOfTheDay = {
     Aaron: [],
   },
   records: {
-    Dennis: { MLB: { wins: 38, losses: 29 }, NFL: { wins: 25, losses: 16 }, NCAAF: { wins: 21, losses: 23 }, NHL: { wins: 8, losses: 11 }, NBA: { wins: 5, losses: 4 }, NCAAB: { wins: 0, losses: 1 } },
+    Dennis: { MLB: { wins: 38, losses: 29 }, NFL: { wins: 26, losses: 18 }, NCAAF: { wins: 21, losses: 23 }, NHL: { wins: 8, losses: 11 }, NBA: { wins: 5, losses: 4 }, NCAAB: { wins: 0, losses: 1 } },
     Shaun: { MLB: { wins: 29, losses: 30 }, NFL: { wins: 7, losses: 4 }, NCAAF: { wins: 5, losses: 9 }, NHL: { wins: 8, losses: 12 }, NBA: { wins: 1, losses: 0 }, NCAAB: { wins: 3, losses: 6 } },
     Aaron: { MLB: { wins: 28, losses: 39 }, NFL: { wins: 2, losses: 5 }, NCAAF: { wins: 9, losses: 8 }, NHL: { wins: 10, losses: 5 }, NBA: { wins: 2, losses: 2 } },
   },
@@ -78,7 +78,7 @@ export const pickHistory = [
     picks: {
       Dennis: [
         { league: "NFL", game: "Los Angeles Chargers @ Baltimore", selection: "OVER 38.5", odds: "-115", result: "win" },
-        { league: "NFL", game: "Los Angeles Chargers @ Baltimore", selection: "Zay Flowers Over 5.5 Receptions", odds: "-115" },
+        { league: "NFL", game: "Los Angeles Chargers @ Baltimore", selection: "Zay Flowers Over 5.5 Receptions", odds: "-115", note: "6 receptions", result: "win" },
       ],
       Shaun: [],
       Aaron: [],
@@ -104,7 +104,7 @@ export const pickHistory = [
     picks: {
       Dennis: [
         { league: "NFL", game: "Washington @ New York Giants", selection: "Commanders ML", odds: "+114", result: "win" },
-        { league: "NFL", game: "Washington @ New York Giants", selection: "McCarthy Under 210.5 Passing Yards", odds: "-113" },
+        { league: "NFL", game: "Washington @ New York Giants", selection: "McCarthy Under 210.5 Passing Yards", odds: "-113", note: "293 passing yards", result: "loss" },
       ],
       Shaun: [],
       Aaron: [],
@@ -115,7 +115,7 @@ export const pickHistory = [
     picks: {
       Dennis: [
         { league: "NFL", game: "Tampa Bay @ Chicago Bears", selection: "Bears -6", odds: "-115", result: "loss" },
-        { league: "NFL", game: "Tampa Bay @ Chicago Bears", selection: "Caleb Williams Under 244.5 Passing Yards", odds: "-120" },
+        { league: "NFL", game: "Tampa Bay @ Chicago Bears", selection: "Caleb Williams Under 244.5 Passing Yards", odds: "-120", note: "279 passing yards", result: "loss" },
         { league: "NFL", game: "Denver @ Carolina", selection: "Broncos -2.5", odds: "-120", result: "win" },
         { league: "NFL", game: "Houston @ Los Angeles Chargers", selection: "Texans -5.5", odds: "-115", result: "win" },
         { league: "NFL", game: "Detroit @ Miami", selection: "Lions -6.5", odds: "-112", result: "win" },

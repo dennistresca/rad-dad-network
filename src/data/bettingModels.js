@@ -107,6 +107,8 @@ const nflTier1Games = [
   { date: "2026-11-15", matchup: "Pittsburgh Steelers @ Cincinnati Bengals", roadTeam: "Pittsburgh Steelers", spread: "+4.5", total: 49.5, finalScore: "PIT 18 - CIN 38", result: "loss" },
   { date: "2026-11-22", matchup: "Tennessee Titans @ Dallas Cowboys", roadTeam: "Tennessee Titans", spread: "+7.5", total: 54.5, finalScore: "TEN 30 - DAL 51", result: "loss" },
   { date: "2026-11-26", matchup: "Philadelphia Eagles @ Dallas Cowboys", roadTeam: "Philadelphia Eagles", spread: "+9.5", total: 49.5, finalScore: "PHI 39 - DAL 38", result: "win" },
+  { date: "2026-12-07", matchup: "Dallas Cowboys @ Seattle Seahawks", roadTeam: "Dallas Cowboys", spread: "+6.5", total: 50.5, finalScore: "DAL 10 - SEA 36", result: "loss" },
+  { date: "2026-12-13", matchup: "Tennessee Titans @ Detroit Lions", roadTeam: "Tennessee Titans", spread: "+9.5", total: 53.5, finalScore: "TEN 24 - DET 31", result: "win" },
 ];
 
 const nflTier2aGames = [
@@ -160,6 +162,11 @@ const nflTier2bGames = [
   { date: "2026-11-23", matchup: "Cincinnati Bengals @ Washington Commanders", roadTeam: "Cincinnati Bengals (favorite)", spread: "-6", total: 54.5, finalScore: "CIN 20 - WSH 22", result: "loss" },
   { date: "2026-11-26", matchup: "Chicago Bears @ Detroit Lions", roadTeam: "Chicago Bears (favorite)", spread: "-1.5", total: 56.5, finalScore: "CHI 39 - DET 35", result: "win" },
   { date: "2026-11-26", matchup: "Philadelphia Eagles @ Dallas Cowboys", roadTeam: "Philadelphia Eagles", spread: "+9.5", total: 49.5, finalScore: "PHI 39 - DAL 38", result: "win" },
+  { date: "2026-12-06", matchup: "Detroit Lions @ Atlanta Falcons", roadTeam: "Detroit Lions (favorite)", spread: "-6.5", total: 54.5, finalScore: "DET 20 - ATL 12", result: "win" },
+  { date: "2026-12-07", matchup: "Dallas Cowboys @ Seattle Seahawks", roadTeam: "Dallas Cowboys", spread: "+6.5", total: 50.5, finalScore: "DAL 10 - SEA 36", result: "loss" },
+  { date: "2026-12-13", matchup: "Tennessee Titans @ Detroit Lions", roadTeam: "Tennessee Titans", spread: "+9.5", total: 53.5, finalScore: "TEN 24 - DET 31", result: "win" },
+  { date: "2026-12-13", matchup: "Kansas City Chiefs @ Cincinnati Bengals", roadTeam: "Kansas City Chiefs (favorite)", spread: "-1.5", total: 49.5, finalScore: "KC 20 - CIN 30", result: "loss" },
+  { date: "2026-12-13", matchup: "Buffalo Bills @ Green Bay Packers", roadTeam: "Buffalo Bills (favorite)", spread: "-2.5", total: 51.5, finalScore: "BUF 40 - GB 37", result: "win" },
 ];
 
 // Shaun's College Under Model. `str` is the spread-to-total ratio (spread
@@ -230,6 +237,9 @@ const windGames = [
   { date: "2026-10-25", matchup: "Pittsburgh Steelers @ New Orleans Saints (Paris)", wind: "16 mph", total: 43, finalScore: "PIT 16 - NO 10", result: "win" },
   { date: "2026-11-01", matchup: "Los Angeles Chargers @ Los Angeles Rams", wind: "15 mph", total: 45.5, finalScore: "LAC 9 - LAR 24", result: "win" },
   { date: "2026-11-26", matchup: "Kansas City Chiefs @ Buffalo Bills", wind: "15 mph", total: 46.5, finalScore: "KC 10 - BUF 13", result: "win" },
+  { date: "2026-12-06", matchup: "Cincinnati Bengals @ Cleveland Browns", wind: "15 mph", total: 39.5, finalScore: "CIN 10 - CLE 27", result: "win" },
+  { date: "2026-12-06", matchup: "Houston Texans @ Pittsburgh Steelers", wind: "16 mph", total: 36.5, finalScore: "HOU 10 - PIT 13", result: "win" },
+  { date: "2026-12-13", matchup: "Chicago Bears @ Miami Dolphins", wind: "16 mph", total: 39.5, finalScore: "CHI 29 - MIA 23", result: "loss" },
 ];
 
 export const bettingModels = {
@@ -239,29 +249,29 @@ export const bettingModels = {
     rule: "Take the OVER when a team is favored by 24.5+ points and the total is under 55.5, the closer to 50 the better. About a 60% historical hit rate over roughly the last 10 college football seasons.",
     record: { wins: 37, losses: 26 },
     pending: 0,
-    lastUpdated: "2026-12-03",
+    lastUpdated: "2026-12-14",
     games: collegeFootballGames,
   },
   collegeUnder: {
     name: "Shaun's College Under Model",
     introducedEpisode: "S4E7",
     rule: "Take the UNDER when the favorite is laid between -7.5 and -14 and the spread-to-total ratio (spread divided by total) is between 0.20 and 0.25. Favorites in the -7.5 to -14 band have gone under about 61% of the time this season, and a ratio of 0.20-0.25 has been the sweet spot within it.",
-    trackingNote: "Applied back to the start of the season (through November 28). Spreads and totals come from sportsbook lines that vary by a point or two between books, so a game right on the edge of the 0.20-0.25 band can shift.",
+    trackingNote: "Applied back to the start of the season (through December 12). Spreads and totals come from sportsbook lines that vary by a point or two between books, so a game right on the edge of the 0.20-0.25 band can shift.",
     record: { wins: 31, losses: 27 },
     pending: 0,
-    lastUpdated: "2026-12-03",
+    lastUpdated: "2026-12-14",
     games: collegeUnderGames,
   },
   nfl: {
     name: "Dennis's NFL Road Dog Model",
     introducedEpisode: "S4E4",
-    lastUpdated: "2026-12-03",
+    lastUpdated: "2026-12-14",
     tiers: [
       {
         key: "tier-1",
         label: "Tier 1 — Playable",
         rule: "Road underdog ATS when the total is 49 or higher. 57.1% hit rate, +9.9% ROI on 373 bets (~34/season) from 2015-2025, with both the 2015-20 and 2021-25 halves holding up on their own.",
-        record: { wins: 8, losses: 10, pushes: 1 },
+        record: { wins: 9, losses: 11, pushes: 1 },
         pending: 0,
         games: nflTier1Games,
       },
@@ -269,7 +279,7 @@ export const bettingModels = {
         key: "tier-2a",
         label: "Tier 2a — Diluted",
         rule: "Road underdog ATS when the total is 48 or higher. 55.6% hit rate, +6.8% ROI on 516 bets, about 40% more volume than Tier 1 for a 1.5-point weaker edge.",
-        record: { wins: 12, losses: 11, pushes: 1 },
+        record: { wins: 13, losses: 12, pushes: 1 },
         pending: 0,
         games: nflTier2aGames,
       },
@@ -277,7 +287,7 @@ export const bettingModels = {
         key: "tier-2b",
         label: "Tier 2b — Diluted",
         rule: "Any road team ATS when the total is 48 or higher (adds road favorites, who hit only 53.0% on their own). 54.7% hit rate, +4.8% ROI on 812 bets.",
-        record: { wins: 22, losses: 17, pushes: 2 },
+        record: { wins: 25, losses: 19, pushes: 2 },
         pending: 0,
         games: nflTier2bGames,
       },
@@ -287,9 +297,9 @@ export const bettingModels = {
     name: "Aaron's Wind Model",
     introducedEpisode: "S4E5",
     rule: "Take the UNDER when wind is 15+ mph at kickoff. 56.8% hit rate going back 10 seasons. Graded using nflweather.com's sustained wind reading at each stadium. Games played under a roof (domes and closed retractable roofs) don't count.",
-    record: { wins: 3, losses: 1 },
+    record: { wins: 5, losses: 2 },
     pending: 0,
-    lastUpdated: "2026-12-03",
+    lastUpdated: "2026-12-14",
     games: windGames,
   },
 };
